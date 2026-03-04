@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Toy Shop</title>
+  <meta name="description" content="A tiny, friendly toy shop — built together, tested, and sold to friends (with parent approval)." />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --card:#f9fafb;
+      --border:#e5e7eb;
+      --accent:#2563eb;
+      --accent2:#16a34a;
+      --shadow: 0 8px 30px rgba(0,0,0,.06);
+      --radius: 16px;
+      --max: 720px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a{ color: inherit; }
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      display: flex;
+      flex-direction: column; /* one-column layout */
+      gap: 16px;
+    }
+    header{
+      padding: 18px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:44px;height:44px;
+      border-radius: 14px;
+      display:grid;place-items:center;
+      background: #eef2ff;
+      border:1px solid #e0e7ff;
+      font-size: 22px;
+    }
+    h1{ margin:0; font-size: 1.6rem; }
+    .tag{ margin:6px 0 0; color: var(--muted); }
+    nav{
+      margin-top: 12px;
+      display:flex;
+      flex-wrap: wrap;
+      gap:10px;
+    }
+    .pill{
+      text-decoration:none;
+      padding: 8px 12px;
+      border:1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    .pill:hover{ border-color:#c7d2fe; background:#f8fafc; }
+    .card{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: #fff;
+      overflow:hidden;
+    }
+    .card h2{
+      margin:0;
+      padding: 14px 16px;
+      border-bottom:1px solid var(--border);
+      font-size: 1.1rem;
+    }
+    .card .content{ padding: 14px 16px; }
+    .note{
+      background: var(--card);
+      border:1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Shop items */
+    .shop{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item{
+      display:flex;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .thumb{
+      width: 92px; height: 92px;
+      border-radius: 14px;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      display:grid; place-items:center;
+      font-size: 26px;
+      flex: 0 0 auto;
+      overflow:hidden;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .item-main{ flex: 1 1 auto; min-width: 0; }
+    .item-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item h3{ margin:0; font-size: 1.05rem; }
+    .price{
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .meta{
+      margin: 6px 0 10px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; }
+    .badge{
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .badge.available{ border-color:#bbf7d0; background:#f0fdf4; color:#14532d; }
+    .badge.sold{ border-color:#fecaca; background:#fef2f2; color:#7f1d1d; }
+    .actions{
+      margin-top: 10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+    }
+    button, .btn{
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn-primary{
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+    .btn-primary:hover{ background:#dbeafe; }
+    .btn-green{
+      border-color:#bbf7d0;
+      background:#f0fdf4;
+      color:#14532d;
+    }
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    /* Build log */
+    .log{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .log-entry{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .log-entry .when{
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 6px;
+    }
+    footer{
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align:center;
+    }
+    .tiny{
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .divider{ height:1px; background: var(--border); margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🧸</div>
+        <div>
+          <h1>Tiny Toy Shop</h1>
+          <p class="tag">Built together. Tested. Sold to friends (with parent approval).</p>
+        </div>
+      </div>
+      <nav aria-label="Site">
+        <a class="pill" href="#shop">Shop</a>
+        <a class="pill" href="#build-log">Build Log</a>
+        <a class="pill" href="#rules">Rules</a>
+        <a class="pill" href="#contact">Request to Buy</a>
+      </nav>
+    </header>
+
+    <section class="card" id="shop">
+      <h2>Shop</h2>
+      <div class="content">
+        <div class="note">
+          Tip: Replace the emojis/photos and text with your real toy listings.
+          You can also mark items as “Sold” so friends know what’s available.
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="shop" id="shopList">
+          <!-- Item 1 -->
+          <article class="item" data-status="available">
+            <div class="thumb" aria-label="Toy photo">
+              <!-- Replace emoji with an image:
+                   <img src="images/robot-car.jpg" alt="Robot Car Kit"> -->
+              🤖
+            </div>
+            <div class="item-main">
+              <div class="item-top">
+                <h3>Mini Robot Car Kit</h3>
+                <div class="price">$12</div>
+              </div>
+              <div class="meta">A tiny car that scoots around. Built and tested by Tiny Toy Shop.</div>
+              <div class="badges">
+                <span class="badge available">Available</span>
+                <span class="badge">Build time: 30–45 min</span>
+                <span class="badge">Age: 6+</span>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary requestBtn" type="button">🛒 Request to buy</button>
+                <button class="btn toggleBtn" type="button">Mark as Sold</button>
+              </div>
+              <p class="tiny">Includes: built toy + any extra parts we have. Pickup arranged by parent.</p>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="item" data-status="available">
+            <div class="thumb" aria-label="Toy photo">🧩</div>
+            <div class="item-main">
+              <div class="item-top">
+                <h3>Snap-Together Dino</h3>
+                <div class="price">$8</div>
+              </div>
+              <div class="meta">A fun dino model. Great for decorating a desk.</div>
+              <div class="badges">
+                <span class="badge available">Available</span>
+                <span class="badge">Build time: 15–25 min</span>
+                <span class="badge">Age: 5+</span>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary requestBtn" type="button">🛒 Request to buy</button>
+                <button class="btn toggleBtn" type="button">Mark as Sold</button>
+              </div>
+              <p class="tiny">Note: Small parts — ask a parent before buying.</p>
+            </div>
+          </article>
+
+          <!-- Item 3 (sold example) -->
+          <article class="item" data-status="sold">
+            <div class="thumb" aria-label="Toy photo">🚀</div>
+            <div class="item-main">
+              <div class="item-top">
+                <h3>LED Rocket Badge</h3>
+                <div class="price">$6</div>
+              </div>
+              <div class="meta">A little rocket with a light. Batteries included (already installed).</div>
+              <div class="badges">
+                <span class="badge sold">Sold</span>
+                <span class="badge">Build time: 10–20 min</span>
+                <span class="badge">Age: 6+</span>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary requestBtn" type="button" disabled>🛒 Request to buy</button>
+                <button class="btn toggleBtn" type="button">Mark as Available</button>
+              </div>
+              <p class="tiny">This one is already claimed. More coming soon!</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="build-log">
+      <h2>Build Log</h2>
+      <div class="content">
+        <div class="log">
+          <div class="log-entry">
+            <div class="when">March 3, 2026</div>
+            <strong>We built the Mini Robot Car!</strong>
+            <p class="meta">What I learned: motors make things move, and screws need gentle tightening.</p>
+          </div>
+          <div class="log-entry">
+            <div class="when">Coming soon</div>
+            <strong>Next build: mystery kit ✨</strong>
+            <p class="meta">We’ll post photos and what we learned.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="rules">
+      <h2>Rules</h2>
+      <div class="content">
+        <ul>
+          <li>Friends-only shop. Parent approval for all sales.</li>
+          <li>Pickup/drop-off is arranged by parent (no addresses posted here).</li>
+          <li>Please ask a parent before buying toys with small parts.</li>
+          <li>All sales final unless something is broken at pickup.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Request to Buy</h2>
+      <div class="content">
+        <p class="meta">Click “Request to buy” on any toy above, or use this button:</p>
+        <a class="btn btn-green" id="generalRequest" href="#">✉️ Send a request</a>
+
+        <div class="divider"></div>
+
+        <p class="tiny">
+          Parent email is set in the code. Update it before sharing the site.
+          If you’d rather use a Google Form instead of email, I can wire that up too.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Tiny Toy Shop • Built with love 🧸
+    </footer>
+  </main>
+
+  <script>
+    // ✅ Change this to YOUR email (parent email). Example: "parentname@gmail.com"
+    const PARENT_EMAIL = "parent@example.com";
+
+    // Optional: Change currency symbol or wording here if you want
+    const EMAIL_SUBJECT_PREFIX = "Tiny Toy Shop Order Request:";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Build a mailto link
+    function makeMailto(toyName, price) {
+      const subject = `${EMAIL_SUBJECT_PREFIX} ${toyName}`;
+      const bodyLines = [
+        "Hi Tiny Toy Shop!",
+        "",
+        `I would like to request: ${toyName}`,
+        price ? `Price: ${price}` : "",
+        "",
+        "My name:",
+        "Best way for you (parent) to contact my parent:",
+        "When I can pick up:",
+        "",
+        "Thanks!"
+      ].filter(Boolean);
+
+      const body = bodyLines.join("\n");
+      const mailto = `mailto:${encodeURIComponent(PARENT_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return mailto;
+    }
+
+    // Handle item buttons + sold/available toggles
+    document.querySelectorAll(".item").forEach(item => {
+      const title = item.querySelector("h3")?.textContent?.trim() || "Toy";
+      const price = item.querySelector(".price")?.textContent?.trim() || "";
+
+      const requestBtn = item.querySelector(".requestBtn");
+      const toggleBtn = item.querySelector(".toggleBtn");
+
+      // Request button opens an email draft (parent-controlled)
+      requestBtn?.addEventListener("click", () => {
+        window.location.href = makeMailto(title, price);
+      });
+
+      // Toggle sold/available (simple demo; saves only in the browser while open)
+      toggleBtn?.addEventListener("click", () => {
+        const current = item.getAttribute("data-status");
+        const next = current === "sold" ? "available" : "sold";
+        setStatus(item, next);
+      });
+
+      // Initialize badge states based on data-status
+      setStatus(item, item.getAttribute("data-status"));
+    });
+
+    function setStatus(item, status) {
+      item.setAttribute("data-status", status);
+
+      const badge = item.querySelector(".badge.available, .badge.sold");
+      const requestBtn = item.querySelector(".requestBtn");
+      const toggleBtn = item.querySelector(".toggleBtn");
+
+      if (!badge) return;
+
+      if (status === "sold") {
+        badge.classList.remove("available");
+        badge.classList.add("sold");
+        badge.textContent = "Sold";
+        if (requestBtn) requestBtn.disabled = true;
+        if (toggleBtn) toggleBtn.textContent = "Mark as Available";
+      } else {
+        badge.classList.remove("sold");
+        badge.classList.add("available");
+        badge.textContent = "Available";
+        if (requestBtn) requestBtn.disabled = false;
+        if (toggleBtn) toggleBtn.textContent = "Mark as Sold";
+      }
+    }
+
+    // General request button
+    document.getElementById("generalRequest").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = makeMailto("General question / request", "");
+    });
+  </script>
+</body>
+</html>
